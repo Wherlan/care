@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Care Guide Comp - Professional Survey</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* --- CSS for Styling and Mobile Responsiveness --- */
+
+        /* 1. Global Reset & Box Sizing */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* 2. Body & Background Styling */
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.6;
+            color: #333;
+            background-color: #f0f2f5; 
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; 
+            min-height: 100vh;
+            padding: 40px 15px;
+            /* Background Image */
+            background-image: url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; 
+        }
+
+        /* 3. Main Container for Form */
+        .survey-container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15); 
+            width: 100%;
+            max-width: 650px; 
+            margin: auto;
+            border-top: 6px solid #007bff; 
+        }
+
+        /* 4. Headers & Sections */
+        h1 { color: #1a1a1a; text-align: center; margin-bottom: 5px; font-size: 2.2em; font-weight: 700; }
+        h2 { color: #666; text-align: center; margin-bottom: 30px; font-size: 1.1em; font-weight: 400; }
+        h3 { 
+            color: #007bff; margin-top: 30px; margin-bottom: 15px; font-size: 1.4em; font-weight: 600; 
+            padding-left: 10px; border-left: 4px solid #007bff;
+        }
+
+        /* 5. Form Group: THE BOXES FOR EACH QUESTION */
+        .form-group {
+            background-color: #f9f9f9; 
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.3s, border-color 0.3s;
+        }
+        .form-group:focus-within {
+            border-color: #007bff;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.15);
+        }
+        label { display: flex; align-items: center; margin-bottom: 10px; font-weight: 600; color: #333; font-size: 1em; }
+        label i { color: #007bff; margin-right: 10px; min-width: 20px; text-align: center; }
+        label:before { content: attr(data-qnum) ". "; color: #007bff; font-weight: 700; margin-right: 4px; }
+
+        /* 6. Inputs & Selects */
+        input[type="text"], input[type="email"], input[type="tel"], 
+        input[type="number"], input[type="date"], textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1em;
+            background-color: white; 
+        }
+
+        /* 7. File Upload Styling (Custom) */
+        .file-upload-wrapper { position: relative; overflow: hidden; display: inline-block; width: 100%; }
+        .file-upload-btn {
+            background-color: #007bff; color: white; padding: 10px 15px; border-radius: 6px; cursor: pointer;
+            font-size: 0.95em; display: inline-block; transition: background-color 0.3s;
+        }
+        .file-upload-btn:hover { background-color: #0056b3; }
+        .file-upload-wrapper input[type="file"] { position: absolute; left: 0; top: 0; opacity: 0; cursor: pointer; height: 100%; width: 100%; }
+        .file-status { display: block; margin-top: 8px; font-size: 0.85em; color: #6c757d; }
+
+        /* 8. Button Container (Structure for Clear and Submit) */
+        .button-group {
+            /* Use padding for separation */
+            padding-top: 25px; 
+            padding-bottom: 5px;
+        }
+        
+        /* 9. Clear Form Button (Small, Bottom-Left) */
+        #clearFormButton {
+            /* Small Button Size */
+            width: auto; 
+            padding: 8px 12px; 
+            margin-bottom: 25px; /* Creates significant space before the Submit button */
+            
+            background-color: #6c757d; 
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85em; 
+            font-weight: 600;
+            transition: background-color 0.3s;
+            /* Positioning is inherently bottom-left of the button group container */
+            display: block; /* Ensures it takes its own space before the next element */
+        }
+        #clearFormButton:hover { background-color: #5a6268; }
+
+        /* 10. Submit Button (Full width and centered on its own line) */
+        #submitButton {
+            /* Full Width for Centering and Prominence */
+            width: 100%; 
+            padding: 12px 18px; 
+            
+            background-color: #28a745; 
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em; /* Prominent size */
+            font-weight: 700;
+            transition: background-color 0.3s, transform 0.1s;
+            display: block; /* Ensures it takes the full width and is centered naturally */
+        }
+        #submitButton:hover { background-color: #1e7e34; }
+
+        /* 11. Success Message Styling */
+        #response-message { 
+            margin-top: 20px; padding: 20px; background-color: #d4edda; color: #155724;
+            border: 1px solid #c3e6cb; border-radius: 8px; text-align: center; font-weight: 600; display: none; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="survey-container">
+        <h1>Care Guide Comp</h1>
+        <h2>Professional Applicant Survey: 14 Required Fields</h2>
+        
+        <form id="careGuideSurvey">
+            
+            <h3>Contact Information</h3>
+            
+            <div class="form-group">
+                <label for="fullName" data-qnum="1"><i class="fas fa-user"></i> Full Name </label>
+                <input type="text" id="fullName" name="fullName" required placeholder="John Doe">
+            </div> 
+
+            <div class="form-group">
+                <label for="email" data-qnum="2"><i class="fas fa-envelope"></i> Email</label>
+                <input type="email" id="email" name="email" required placeholder="name@example.com">
+            </div> 
+
+            <div class="form-group">
+                <label for="phone" data-qnum="3"><i class="fas fa-phone"></i> Mobile Phone Number</label>
+                <input type="tel" id="phone" name="phone" required placeholder="(123) 456-7890">
+            </div> 
+
+            <div class="form-group">
+                <label for="address" data-qnum="4"><i class="fas fa-map-marker-alt"></i> Current Residential Address</label>
+                <textarea id="address" name="address" rows="2" required placeholder="Street Address, City, State/Province, Zip/Postal Code"></textarea>
+            </div> 
+            
+            <h3>Professional Details</h3>
+
+            <div class="form-group">
+                <label for="role" data-qnum="5"><i class="fas fa-hand-holding-heart"></i> Desired Role or Service Type</label>
+                <select id="role" name="role" required>
+                    <option value="">-- Select One --</option>
+                    <option value="Home Care">Home Care Aide</option>
+                    <option value="Administrative">Administrative Support</option>
+                    <option value="Consultant">Consultant/Specialist</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div> 
+
+            <div class="form-group">
+                <label for="experienceYears" data-qnum="6"><i class="fas fa-briefcase"></i> Years of Experience in Care Industry</label>
+                <input type="number" id="experienceYears" name="experienceYears" min="0" required placeholder="e.g., 5">
+            </div> 
+
+            <div class="form-group">
+                <label for="certifications" data-qnum="7"><i class="fas fa-certificate"></i> Primary Certification/License</label>
+                <input type="text" id="certifications" name="certifications" required placeholder="CNA, BLS, etc.">
+            </div> 
+
+            <div class="form-group">
+                <label for="startDate" data-qnum="8"><i class="fas fa-calendar-alt"></i> Earliest Available Start Date</label>
+                <input type="date" id="startDate" name="startDate" required>
+            </div> 
+
+            <h3>Required Documents & Availability</h3>
+
+            <div class="form-group">
+                <label for="driverLicense" data-qnum="9"><i class="fas fa-id-card"></i> Driver's License (Front & Back)</label>
+                <p style="font-size: 0.85em; color: #666; margin-bottom: 8px;">Accepts image files or PDF (required).</p>
+                <div class="file-upload-wrapper">
+                    <span class="file-upload-btn"><i class="fas fa-upload"></i> Upload Document(s)</span>
+                    <input type="file" id="driverLicense" name="driverLicense[]" accept="image/*,.pdf" multiple required>
+                    <span class="file-status" id="status-driverLicense">No files selected.</span>
+                </div>
+            </div> 
+
+            <div class="form-group">
+                <label for="passport" data-qnum="10"><i class="fas fa-passport"></i> Passport OR Secondary Government ID</label>
+                <p style="font-size: 0.85em; color: #666; margin-bottom: 8px;">Accepts image files or PDF (required).</p>
+                <div class="file-upload-wrapper">
+                    <span class="file-upload-btn"><i class="fas fa-upload"></i> Upload Document(s)</span>
+                    <input type="file" id="passport" name="passport[]" accept="image/*,.pdf" multiple required>
+                    <span class="file-status" id="status-passport">No files selected.</span>
+                </div>
+            </div> 
+            
+            <div class="form-group">
+                <label for="certUpload" data-qnum="11"><i class="fas fa-certificate"></i> Primary Certification Document</label>
+                <p style="font-size: 0.85em; color: #666; margin-bottom: 8px;">Accepts image files or PDF (optional).</p>
+                <div class="file-upload-wrapper">
+                    <span class="file-upload-btn"><i class="fas fa-upload"></i> Upload Document(s)</span>
+                    <input type="file" id="certUpload" name="certUpload[]" accept="image/*,.pdf" multiple>
+                    <span class="file-status" id="status-certUpload">No files selected.</span>
+                </div>
+            </div> 
+            
+            <div class="form-group">
+                <label for="availHours" data-qnum="12"><i class="fas fa-clock"></i> Preferred Weekly Hours (Approximate)</label>
+                <input type="number" id="availHours" name="availHours" min="1" max="60" required placeholder="e.g., 40">
+            </div> 
+            
+            <div class="form-group">
+                <label for="specialNotes" data-qnum="13"><i class="fas fa-comment-dots"></i> Special Skills or Languages Spoken</label>
+                <textarea id="specialNotes" name="specialNotes" rows="2" placeholder="e.g., Fluent in Spanish, Experience with Dementia Care."></textarea>
+            </div> 
+            
+            <div class="form-group" style="background-color: #e9f5ff; border: 1px solid #007bff;">
+                <label for="agreeTerms" data-qnum="14" class="checkbox-label">
+                    <input type="checkbox" id="agreeTerms" name="agreeTerms" required>
+                    <i class="fas fa-check-circle"></i> I confirm and agree to the **Care Guide Comp** applicant terms.
+                </label>
+            </div> 
+
+            <div class="button-group">
+                <button type="button" id="clearFormButton">
+                    <i class="fas fa-times-circle"></i> Clear Form
+                </button>
+                
+                <button type="submit" id="submitButton">
+                    <i class="fas fa-paper-plane"></i> SUBMIT
+                </button>
+            </div>
+            
+        </form>
+
+        <div id="response-message"></div>
+
+    </div>
+
+    <script>
+        // --- JAVASCRIPT for Form Handling, Clear Button, and File Status ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('careGuideSurvey');
+            const responseMessage = document.getElementById('response-message');
+            const clearButton = document.getElementById('clearFormButton');
+            const fileInputs = document.querySelectorAll('input[type="file"]');
+
+            // --- File Status Update ---
+            fileInputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    const statusId = 'status-' + this.id;
+                    const statusElement = document.getElementById(statusId);
+                    
+                    if (this.files && this.files.length > 0) {
+                        if (this.files.length === 1) {
+                            statusElement.textContent = `File selected: ${this.files[0].name}`;
+                            statusElement.style.color = '#28a745';
+                        } else {
+                            statusElement.textContent = `${this.files.length} files selected.`;
+                            statusElement.style.color = '#28a745';
+                        }
+                    } else {
+                        statusElement.textContent = 'No files selected.';
+                        statusElement.style.color = '#6c757d';
+                    }
+                });
+            });
+
+            // --- Handle Clear Form action ---
+            clearButton.addEventListener('click', function() {
+                if (confirm("Are you sure you want to clear all data from this form?")) {
+                    form.reset();
+                    // Reset file status displays after clearing the form
+                    fileInputs.forEach(input => {
+                        const statusId = 'status-' + input.id;
+                        const statusElement = document.getElementById(statusId);
+                        statusElement.textContent = 'No files selected.';
+                        statusElement.style.color = '#6c757d';
+                    });
+                }
+            });
+
+            // --- Handle Form Submission ---
+            form.addEventListener('submit', function(event) {
+                event.preventDefault(); 
+
+                if (!form.checkValidity()) {
+                    return;
+                }
+
+                // SIMULATED SUCCESS
+                form.style.display = 'none';
+                responseMessage.textContent = '✅ Success! Your complete 14-point application has been submitted and your documents are ready for review.';
+                responseMessage.style.display = 'block';
+                
+                // Clear URL hash (aesthetic)
+                history.pushState('', document.title, window.location.pathname);
+            });
+        });
+    </script>
+</body>
+</html>
